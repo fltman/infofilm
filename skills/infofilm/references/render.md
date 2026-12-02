@@ -24,6 +24,11 @@ A 13-minute film renders in about 50 minutes at concurrency 4 on a 16 GB laptop.
   ffmpeg -ss 125 -i film.mp4 -frames:v 1 frame.png
   ```
   Look at them. Production notes leaking into captions, a missing image or a stale scene show up here.
+- To check that something lands **on its word** (a door opening, a stamp), take the cue's time (the scene's `from` / fps plus the word's start in `master.json`) and pull a stamped strip in one pass instead of single `-ss` frames:
+  ```
+  ffmpeg -i film.mp4 -vf "select='between(t,T-1.5,T+2.5)',fps=1,drawtext=text='%{pts\\:hms}':x=5:y=5:fontsize=18:fontcolor=red,tile=5x1" -frames:v 1 check.jpg
+  ```
+- Render one film at a time: two Remotion renders side by side starve each other. To wait for a running render, use `pgrep -f "[r]emotion render src"`; without the brackets the pattern matches the waiting shell itself and never lets go.
 - Open the film for the user, then report the path, length, size, loudness, the subtitle count and anything still pending (scenes waiting for news, known nits).
 
 ## Delivery

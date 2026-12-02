@@ -6,6 +6,9 @@ import type { Timeline } from "./timing";
 import "./fonts";
 import master from "./timeline/master.json";
 
+// Remotion ids allow only a-z, A-Z, 0-9 and "-": diacritics are stripped ("S05-glöggen" → "S05-gloggen").
+const compId = (id: string, name: string) => `${id}-${name.normalize("NFD").replace(/[\u0300-\u036f]/g, "")}`;
+
 const TL = master as Timeline;
 
 // "Film" = the whole film. One composition per scene ("S05-the-year") for stills and review (no music).
@@ -16,7 +19,7 @@ export const Root: React.FC = () => (
       {TL.scenes.map((s) => (
         <Composition
           key={s.id}
-          id={`${s.id}-${s.name}`}
+          id={compId(s.id, s.name)}
           component={Video}
           durationInFrames={s.durationInFrames}
           fps={FPS}

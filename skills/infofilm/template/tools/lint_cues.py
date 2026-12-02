@@ -29,9 +29,9 @@ def found(scene, phrase, nth):
 
 registry = {}
 for reg in SC.glob("*.ts"):
-    for name, comp in re.findall(r'^\s*"?([a-z0-9-]+)"?\s*:\s*([A-Z][A-Za-z0-9_]*)\s*,?\s*$', reg.read_text(), re.M):
+    for name, comp in re.findall(r'^\s*"?([\w-]+)"?\s*:\s*([A-Z][A-Za-z0-9_]*)\s*,?\s*$', reg.read_text(), re.M):
         registry[name] = comp
-files = {p: p.read_text() for p in SC.glob("*.tsx")}
+files = {p: p.read_text() for p in SC.rglob("*.tsx")}
 missing = checked = 0
 for name, comp in sorted(registry.items()):
     scene = by_name.get(name)
