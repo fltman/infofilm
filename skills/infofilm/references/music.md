@@ -5,9 +5,9 @@ Suno has no public API. Use the **official web UI** in Chrome through the claude
 ## The cues a film needs
 | Key (cuts.json) | What | Length | Notes |
 |---|---|---|---|
-| `theme` | opening theme | about 20 s | **Speech mode** gives a deadpan bass voice in close harmony that is perfect for the newsreel. Speech settings: Script, Tone, background music on, Male. It ends with the film's name |
+| `theme` | opening theme | about 20 s | a short **song** (Songs tab) in close harmony that starts singing within a second and ends with the film's name. Not Speech mode: see below |
 | `bed-1`… | one instrumental bed per part | 2–3 min, loops | bossa/lounge for explaining, a nervous swing for drama, a stately march for procedure. Instrumental, no long intro |
-| `jingle-1`… | a sung commercial break | 20–35 s | doo-wop or close-harmony ad jingle. Its lyrics sell the system like an appliance. Speech mode a cappella works too |
+| `jingle-1`… | a commercial break | 20–35 s | either a short doo-wop or close-harmony **song** whose lyrics sell the system like an appliance, or an **instrumental** with the narrator's ElevenLabs voice speaking the pitch on top. Never Speech mode |
 | `ballad` | the closing ballad over the credits | 60–110 s | Remix → **Cover** of the theme, slower, a crooner with strings. It ends on the mascot's catchphrase |
 
 ## Prompting
@@ -18,7 +18,7 @@ Suno has no public API. Use the **official web UI** in Chrome through the claude
 - Generate 2–4 takes per cue. **The user likes the keepers in Suno**, unless they have handed you the choice.
 
 ## Driving the Suno UI
-- **Speech tab, Advanced mode.** Fields: Script, Tone and a collapsible **Advanced** (Vocal Gender Male/Female, Background music Off/On, Variety). Each Create gives two takes. A useful pattern is one Create with background music on and one with it off.
+- **Do not use the Speech tab** for the theme or the jingles. The user tried its spoken-sung takes and rejected them: make short songs, or instrumentals with an ElevenLabs voice over (`narrate.py` with the narrator's voice, mixed over the instrumental with ffmpeg before you cut it).
 - **Songs tab, Advanced mode.** Fields: Lyrics, Styles, **More Options** (collapsed; Exclude styles and Vocal Gender are inside it) and Song Title.
 - **Fields go wrong.** A click on the title can land on "+ Voice" and open the Voice dialog, and typing can end up in the exclude field. Set React-controlled fields with the native setter, then verify:
   ```js

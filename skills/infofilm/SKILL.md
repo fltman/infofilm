@@ -65,9 +65,9 @@ Edit a scene later and only that scene is billed again. Details and pitfalls: [r
 
 ### 5 · Music (Suno, official web UI, via Chrome)
 You need these cues:
-- an opening **theme** of about 20 s, which works brilliantly in Speech mode as a deadpan close-harmony voice
+- an opening **theme** of about 20 s: a short close-harmony song (never Suno's Speech mode)
 - one instrumental **bed** per part, looped and ducked under the voice
-- a sung **jingle** for each commercial break
+- a **jingle** for each commercial break: a short song, or an instrumental with the ElevenLabs narrator on top (never Speech mode)
 - a **closing ballad**, typically a Cover of the theme.
 
 Prompt for American 1950s idioms; genre words like "schlager" drag the music somewhere else. The user likes takes in Suno, unless they have handed you the choice. Download WAV through Suno's own menu, fetch the aligned lyrics for the cut points, and write `music/cuts.json` and `video/src/lyrics.ts`. Details: [references/music.md](references/music.md).

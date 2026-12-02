@@ -3,7 +3,8 @@
 | Symptom | Cause | Fix |
 |---|---|---|
 | The style came out wrong ("why the bunkers and gas masks?") | A mood word ("dystopian", "Fallout") was read as a prop list | Show style proposals and confirm the reading; put the unwanted motifs on the never-list in `art/style.json`, the lyrics and the contract |
-| The jingle sounds like a regional dance band | A genre word like "Swedish schlager" in the Suno style | Name American 1950s idioms (doo-wop, close harmony, crooner); try **Speech mode** for spoken-sung jingles |
+| The jingle sounds like a regional dance band | A genre word like "Swedish schlager" in the Suno style | Name American 1950s idioms (doo-wop, close harmony, crooner) |
+| The user rejects the spoken-sung theme and jingles | Suno's Speech mode was used for them | Never Speech mode: make short songs, or instrumentals with the ElevenLabs narrator speaking on top |
 | A lyric line contradicts the brief ("masks on!") | Lyrics written before the course change | Re-read every lyric against the never-list before generating |
 | Suno downloads vanish | Navigated away before the file arrived | Wait about 10 s per download; check ~/Downloads |
 | Suno file links give 403, m4a truncated | CDN links are not for scripts | Download WAV through the ⋯ menu |

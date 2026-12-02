@@ -30,7 +30,7 @@ skills/infofilm/
 │   ├── script.md            # research file, manuscript format, film structure, review
 │   ├── style.md             # the house look, the mascot, changing styles
 │   ├── voice.md             # Voice Design, test reading, narration with timestamps
-│   ├── music.md             # Suno web UI: theme in Speech mode, beds, jingles, WAV, aligned lyrics
+│   ├── music.md             # Suno web UI: theme, beds, jingles (songs, never Speech mode), WAV, aligned lyrics
 │   ├── images.md            # Gemini 21:9 2K, character reference, inspecting every image
 │   ├── scenes.md            # golden scenes, parallel builders, primitives, contact sheets
 │   ├── render.md            # render, loudness, verification, delivery
