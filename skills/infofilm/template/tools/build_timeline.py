@@ -57,13 +57,19 @@ def alignment_words(seg_dir, lines):
     for line in lines:
         breaks.add(acc)
         acc += len(line)
+    # characters inside a delivery tag count as space: "[clears throat]" must never become words
+    hidden, inside = [], False
+    for c in chars:
+        inside = inside or c == "["
+        hidden.append(inside)
+        inside = inside and c != "]"
     words, cur, ws, we = [], "", 0.0, 0.0
     for i, (c, s, e) in enumerate(zip(chars, st, en)):
-        if c.isspace() or (i in breaks and cur):
+        if c.isspace() or hidden[i] or (i in breaks and cur):
             if cur:
                 words.append((cur, ws, we))
             cur = ""
-            if c.isspace():
+            if c.isspace() or hidden[i]:
                 continue
         if not cur:
             ws = s
